@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Age & Gender Recognition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Age & Gender Recognition System</h1>
+    <p class="subtitle">AI-based face analysis with real-time accuracy tracking</p>
+
+    <!-- Upload Card -->
+    <div class="card">
+        <h2>Upload Image</h2>
+        <input type="file" id="imageInput" accept="image/*">
+        <button onclick="uploadImage()">Predict</button>
+        <div id="loader" class="loader hidden"></div>
+        <p id="loadingText" class="hidden">Predicting... Please wait</p>
+    </div>
+
+    <!-- Prediction Card -->
+    <div class="card prediction-card">
+        <img id="preview" src="" alt="Preview">
+        <div class="prediction-info">
+            <p><span>Predicted Gender:</span> <b id="predGender">—</b></p>
+            <p><span>Predicted Age:</span> <b id="predAge">—</b></p>
+            <p id="ageResult"></p>
+        </div>
+    </div>
+
+    <!-- Actual Input -->
+    <div class="card">
+        <h2>Enter Actual Details</h2>
+        <input type="number" id="actualAge" placeholder="Actual Age">
+        <select id="actualGender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <button onclick="submitActual()">Submit Actual Values</button>
+    </div>
+
+    <!-- Accuracy -->
+    <div class="card">
+        <h2>Model Accuracy</h2>
+        <div class="stats">
+            <div class="stat-box">
+                <h3 id="totalSamples">0</h3>
+                <p>Total Samples</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="genderAcc">0</h3>
+                <p>Gender Accuracy</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="ageAcc">0</h3>
+                <p>Age Accuracy (±5)</p>
+            </div>
+        </div>
+        <canvas id="accuracyChart"></canvas>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
